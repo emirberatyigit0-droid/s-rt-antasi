@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ABA",
+    "BCB",
+    "ABA"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:magma_cream"
+    },
+    "B": {
+      "item": "minecraft:nether_brick"
+    },
+    "C": {
+      "item": "sirtcantasi:sirt_cantasi"
+    }
+  },
+  "result": {
+    "item": "sirtcantasi:ates_cantasi"
+  }
+}

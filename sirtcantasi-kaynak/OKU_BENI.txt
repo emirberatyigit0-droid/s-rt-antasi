@@ -1,0 +1,44 @@
+SIRT CANTASI MODU - Fabric 1.20.1
+Gerekenler: Fabric API ve Trinkets (ikisi de sende zaten var).
+
+DIKKAT: Bu kod henuz derlenmedi ve oyunda denenmedi. Derlemede hata cikarsa
+hata yazisini bana gonder, duzelteyim.
+
+JAR NASIL URETILIR (GitHub, ucretsiz)
+1. github.com'da hesap ac, "New repository" ile bos bir depo olustur (Public).
+2. "uploading an existing file" baglantisina tikla. Bu zip'i once bilgisayarda
+   cikar, klasorun ICINDEKI her seyi surukle (.github klasoru dahil) ve
+   "Commit changes" de.
+3. "Actions" sekmesine gir, "build" isleminin yesil tik almasini bekle.
+   Actions bos gorunuyorsa .github klasoru yuklenmemistir: "Add file > Create new
+   file" ile adina .github/workflows/build.yml yaz, icerigi yapistir.
+4. Biten isleme tikla, en alttaki "sirtcantasi-mod" dosyasini indir.
+5. Zip'in icindeki .jar'i (sonunda -sources olmayan) mods klasorune at.
+
+KULLANIM
+- Sag tik: cantayi ac (45 slot)
+- Egil + sag tik: sirta tak (envanterdeki sirt slotuna da koyabilirsin)
+- N tusu: sirttaki cantayi ac
+- Ozellikler sadece canta sirttayken calisir. Ayni anda tek canta takilir.
+
+TARIFLER
+Sirt Cantasi: ortada sandik, etrafinda 8 deri.
+Digerleri: ortada Sirt Cantasi, koselerde 4 tane A, kenarlarda 4 tane B
+(icindeki esyalar korunur).
+  A B A
+  B C B
+  A B A
+  Yunus    : A = morina (cod)     B = prizmarin parcasi
+  Kedi     : A = somon            B = ip
+  Madenci  : A = demir kulcesi    B = komur
+  Ciftci   : A = bugday           B = havuc
+  Ates     : A = magma kremi      B = nether tuglasi (tek parca esya)
+  Tuy      : A = tuy              B = phantom zari
+
+OZELLIKLER
+  Yunus   : yunusun lutfu, su altindayken gece gorusu
+  Kedi    : hiz I, ziplama I, creeperlar kacar
+  Madenci : Y=50 altinda kazma hizi I
+  Ciftci  : dakikada yarim but aclik doldurur
+  Ates    : yanma suresi kisalir (lavdan korumaz)
+  Tuy     : yuksekten duserken yavas dusus (egilirsen kapanir)

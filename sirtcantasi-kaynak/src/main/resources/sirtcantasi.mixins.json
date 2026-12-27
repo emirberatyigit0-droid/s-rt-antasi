@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "com.yigit.canta.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "CreeperMixin",
+    "ShapedRecipeMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

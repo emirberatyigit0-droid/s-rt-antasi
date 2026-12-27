@@ -1,0 +1,19 @@
+{
+  "key.sirtcantasi.open": "Open worn backpack",
+  "key.categories.sirtcantasi": "Backpacks",
+  "tooltip.sirtcantasi.kullanim": "Right click: open | Sneak + right click: wear",
+  "item.sirtcantasi.sirt_cantasi": "Backpack",
+  "tooltip.sirtcantasi.sirt_cantasi": "Plain storage backpack",
+  "item.sirtcantasi.yunus_cantasi": "Dolphin Backpack",
+  "tooltip.sirtcantasi.yunus_cantasi": "Dolphin's Grace + underwater night vision",
+  "item.sirtcantasi.kedi_cantasi": "Cat Backpack",
+  "tooltip.sirtcantasi.kedi_cantasi": "Speed, jump boost, creepers flee",
+  "item.sirtcantasi.madenci_cantasi": "Miner Backpack",
+  "tooltip.sirtcantasi.madenci_cantasi": "Haste below Y=50",
+  "item.sirtcantasi.ciftci_cantasi": "Farmer Backpack",
+  "tooltip.sirtcantasi.ciftci_cantasi": "Restores half a hunger point per minute",
+  "item.sirtcantasi.ates_cantasi": "Ember Backpack",
+  "tooltip.sirtcantasi.ates_cantasi": "Burning ends faster (no lava protection)",
+  "item.sirtcantasi.tuy_cantasi": "Feather Backpack",
+  "tooltip.sirtcantasi.tuy_cantasi": "Slow falling on long drops (sneak to disable)"
+}

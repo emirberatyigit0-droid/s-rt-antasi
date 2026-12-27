@@ -1,0 +1,19 @@
+{
+  "key.sirtcantasi.open": "Sırttaki çantayı aç",
+  "key.categories.sirtcantasi": "Sırt Çantası",
+  "tooltip.sirtcantasi.kullanim": "Sağ tık: aç | Eğil + sağ tık: tak",
+  "item.sirtcantasi.sirt_cantasi": "Sırt Çantası",
+  "tooltip.sirtcantasi.sirt_cantasi": "Sade depolama çantası",
+  "item.sirtcantasi.yunus_cantasi": "Yunus Çantası",
+  "tooltip.sirtcantasi.yunus_cantasi": "Yunusun lütfu + su altında gece görüşü",
+  "item.sirtcantasi.kedi_cantasi": "Kedi Çantası",
+  "tooltip.sirtcantasi.kedi_cantasi": "Hız, yüksek zıplama, creeperlar kaçar",
+  "item.sirtcantasi.madenci_cantasi": "Madenci Çantası",
+  "tooltip.sirtcantasi.madenci_cantasi": "Y=50 altında hızlı kazma",
+  "item.sirtcantasi.ciftci_cantasi": "Çiftçi Çantası",
+  "tooltip.sirtcantasi.ciftci_cantasi": "Dakikada yarım but açlık doldurur",
+  "item.sirtcantasi.ates_cantasi": "Ateş Çantası",
+  "tooltip.sirtcantasi.ates_cantasi": "Yanma süresini kısaltır (lavdan korumaz)",
+  "item.sirtcantasi.tuy_cantasi": "Tüy Çantası",
+  "tooltip.sirtcantasi.tuy_cantasi": "Yüksekten düşerken yavaş düşüş (eğilince kapanır)"
+}
