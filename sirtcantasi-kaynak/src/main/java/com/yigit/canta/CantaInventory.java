@@ -9,17 +9,27 @@ import net.minecraft.util.collection.DefaultedList;
 
 import java.util.function.BooleanSupplier;
 
-/* Esyalar cantanin NBT verisinde saklanir */
+/* Esyalar cantanin NBT verisinde saklanir. Son 3 slot yukseltmeler icin. */
 public class CantaInventory extends SimpleInventory {
-    public static final int SIZE = 45;
-    private final ItemStack canta;
+    public static final int STORAGE = 63;
+    public static final int UPGRADES = 3;
+    public static final int SIZE = STORAGE + UPGRADES;
+
+    public final ItemStack canta;
     private final BooleanSupplier stillThere;
+    private final Runnable onChange;
     private boolean loaded;
 
     public CantaInventory(ItemStack canta, BooleanSupplier stillThere) {
+        this(canta, stillThere, () -> {
+        });
+    }
+
+    public CantaInventory(ItemStack canta, BooleanSupplier stillThere, Runnable onChange) {
         super(SIZE);
         this.canta = canta;
         this.stillThere = stillThere;
+        this.onChange = onChange;
         NbtCompound nbt = canta.getNbt();
         if (nbt != null) {
             DefaultedList<ItemStack> list = DefaultedList.ofSize(SIZE, ItemStack.EMPTY);
@@ -42,10 +52,20 @@ public class CantaInventory extends SimpleInventory {
             list.set(i, getStack(i));
         }
         Inventories.writeNbt(canta.getOrCreateNbt(), list);
+        onChange.run();
     }
 
     @Override
     public boolean canPlayerUse(PlayerEntity player) {
         return stillThere.getAsBoolean();
+    }
+
+    public boolean hasUpgrade(net.minecraft.item.Item upgrade) {
+        for (int i = STORAGE; i < SIZE; i++) {
+            if (getStack(i).isOf(upgrade)) {
+                return true;
+            }
+        }
+        return false;
     }
 }

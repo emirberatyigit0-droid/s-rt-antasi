@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RRW"
+  ],
+  "key": {
+    "R": {
+      "tag": "minecraft:wool"
+    },
+    "W": {
+      "item": "minecraft:white_wool"
+    }
+  },
+  "result": {
+    "item": "sirtcantasi:uyku_tulumu"
+  }
+}

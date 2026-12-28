@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " A ",
+    "GBG",
+    " A "
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:apple"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "B": {
+      "item": "sirtcantasi:bos_yukseltme"
+    }
+  },
+  "result": {
+    "item": "sirtcantasi:besleme_yukseltme"
+  }
+}

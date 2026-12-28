@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "C",
+    "B"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:crafting_table"
+    },
+    "B": {
+      "item": "sirtcantasi:bos_yukseltme"
+    }
+  },
+  "result": {
+    "item": "sirtcantasi:uretim_yukseltme"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MMM",
+    "MBM",
+    "MMM"
+  ],
+  "key": {
+    "M": {
+      "item": "minecraft:gold_ingot"
+    },
+    "B": {
+      "item": "sirtcantasi:bos_yukseltme"
+    }
+  },
+  "result": {
+    "item": "sirtcantasi:altin_yukseltme"
+  }
+}

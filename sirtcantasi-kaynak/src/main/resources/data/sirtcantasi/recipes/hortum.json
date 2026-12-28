@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NDD",
+    "  D",
+    "  D"
+  ],
+  "key": {
+    "N": {
+      "item": "sirtcantasi:hortum_agzi"
+    },
+    "D": {
+      "item": "minecraft:green_dye"
+    }
+  },
+  "result": {
+    "item": "sirtcantasi:hortum"
+  }
+}

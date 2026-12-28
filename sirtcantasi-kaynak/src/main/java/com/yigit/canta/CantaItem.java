@@ -9,10 +9,17 @@ import net.minecraft.entity.effect.StatusEffect;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.ItemPlacementContext;
 import net.minecraft.item.ItemStack;
-import net.minecraft.screen.SimpleNamedScreenHandlerFactory;
+import net.minecraft.item.ItemUsageContext;
+import net.minecraft.block.BlockState;
+import net.minecraft.entity.ItemEntity;
+import net.minecraft.item.FoodComponent;
+import net.minecraft.state.property.Properties;
 import net.minecraft.text.Text;
+import net.minecraft.util.ActionResult;
 import net.minecraft.util.Formatting;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.Hand;
 import net.minecraft.util.TypedActionResult;
 import net.minecraft.world.World;
@@ -45,10 +52,69 @@ public class CantaItem extends TrinketItem {
     }
 
     private static void open(PlayerEntity player, ItemStack stack, BooleanSupplier stillThere) {
-        player.openHandledScreen(new SimpleNamedScreenHandlerFactory(
-                (syncId, playerInventory, p) -> new CantaScreenHandler(syncId, playerInventory,
-                        new CantaInventory(stack, stillThere), stack),
-                stack.getName()));
+        CantaScreenHandler.open(player, new CantaInventory(stack, stillThere), null);
+    }
+
+    /* Egilerek bloga sag tik: cantayi yere koy */
+    @Override
+    public ActionResult useOnBlock(ItemUsageContext context) {
+        PlayerEntity player = context.getPlayer();
+        if (player == null || !player.isSneaking()) {
+            return ActionResult.PASS;
+        }
+        ItemPlacementContext placement = new ItemPlacementContext(context);
+        World world = context.getWorld();
+        BlockPos pos = placement.getBlockPos();
+        if (!placement.canPlace() || !player.canPlaceOn(pos, context.getSide(), context.getStack())) {
+            return ActionResult.PASS;
+        }
+        if (!world.isClient()) {
+            BlockState state = CantaMod.BLOCKS.get(type).getDefaultState()
+                    .with(Properties.HORIZONTAL_FACING, context.getHorizontalPlayerFacing().getOpposite());
+            if (!world.setBlockState(pos, state)) {
+                return ActionResult.FAIL;
+            }
+            if (world.getBlockEntity(pos) instanceof CantaBlockEntity entity) {
+                entity.setCanta(context.getStack().copy());
+                context.getStack().decrement(1);
+            }
+        }
+        return ActionResult.success(world.isClient());
+    }
+
+    /* Sirttaki canta (yoksa EMPTY) */
+    public static ItemStack worn(PlayerEntity player) {
+        return TrinketsApi.getTrinketComponent(player).map(component -> {
+            var list = component.getEquipped(s -> s.getItem() instanceof CantaItem);
+            return list.isEmpty() ? ItemStack.EMPTY : list.get(0).getRight();
+        }).orElse(ItemStack.EMPTY);
+    }
+
+    private static void runUpgrades(ItemStack stack, PlayerEntity player) {
+        if (stack.getNbt() == null || player.age % 5 != 0 || player.isSpectator()
+                || player.currentScreenHandler instanceof CantaScreenHandler) {
+            return;
+        }
+        CantaInventory inventory = new CantaInventory(stack, () -> true);
+        if (inventory.hasUpgrade(CantaMod.MIKNATIS) && !player.isSneaking()) {
+            for (ItemEntity item : player.getWorld().getEntitiesByClass(ItemEntity.class,
+                    player.getBoundingBox().expand(5.0), e -> !e.cannotPickup())) {
+                item.setPosition(player.getX(), player.getY(), player.getZ());
+            }
+        }
+        if (inventory.hasUpgrade(CantaMod.BESLEME) && player.age % 40 == 0) {
+            int missing = 20 - player.getHungerManager().getFoodLevel();
+            for (int i = 0; i < CantaData.rows(stack) * 9; i++) {
+                ItemStack food = inventory.getStack(i);
+                FoodComponent component = food.getItem().getFoodComponent();
+                if (component != null && food.getMaxCount() > 1 && component.getStatusEffects().isEmpty()
+                        && component.getHunger() <= missing) {
+                    player.eatFood(player.getWorld(), food);
+                    inventory.markDirty();
+                    break;
+                }
+            }
+        }
     }
 
     public static void openWorn(PlayerEntity player) {
@@ -74,6 +140,7 @@ public class CantaItem extends TrinketItem {
         if (entity.getWorld().isClient() || !(entity instanceof PlayerEntity player)) {
             return;
         }
+        runUpgrades(stack, player);
         switch (type) {
             case YUNUS -> {
                 give(player, StatusEffects.DOLPHINS_GRACE, 40);
@@ -143,6 +210,8 @@ public class CantaItem extends TrinketItem {
     @Override
     public void appendTooltip(ItemStack stack, World world, List<Text> tooltip, TooltipContext context) {
         tooltip.add(Text.translatable("tooltip.sirtcantasi." + type.id).formatted(Formatting.AQUA));
+        tooltip.add(Text.translatable("tooltip.sirtcantasi.seviye", CantaData.tier(stack), CantaData.rows(stack) * 9)
+                .formatted(Formatting.GOLD));
         tooltip.add(Text.translatable("tooltip.sirtcantasi.kullanim").formatted(Formatting.GRAY));
     }
 }

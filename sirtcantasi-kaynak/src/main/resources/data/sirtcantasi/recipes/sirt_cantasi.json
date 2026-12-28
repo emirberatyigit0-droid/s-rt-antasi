@@ -1,16 +1,25 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "LLL",
-    "LCL",
-    "LLL"
+    "LGL",
+    "TCT",
+    "LSL"
   ],
   "key": {
     "L": {
       "item": "minecraft:leather"
     },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "T": {
+      "item": "sirtcantasi:tank"
+    },
     "C": {
       "item": "minecraft:chest"
+    },
+    "S": {
+      "item": "sirtcantasi:uyku_tulumu"
     }
   },
   "result": {
