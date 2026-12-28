@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "sirtcantasi:block/kedi_cantasi"
+    },
+    "facing=east": {
+      "model": "sirtcantasi:block/kedi_cantasi",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "sirtcantasi:block/kedi_cantasi",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "sirtcantasi:block/kedi_cantasi",
+      "y": 270
+    }
+  }
+}

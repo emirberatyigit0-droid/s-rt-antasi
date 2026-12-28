@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "sirtcantasi:item/altin_yukseltme"
+  }
+}
