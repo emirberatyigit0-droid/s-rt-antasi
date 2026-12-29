@@ -1,13 +1,17 @@
 plugins {
     id 'fabric-loom' version '1.6-SNAPSHOT'
 }
-version = '2.0.0'
+version = '3.0.0'
 group = 'com.yigit.canta'
 base { archivesName = 'sirtcantasi-fabric-1.20.1' }
 
 repositories {
     maven { url 'https://maven.terraformersmc.com/releases/' }
     maven { url 'https://maven.ladysnake.org/releases' }
+    maven {
+        url 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
 }
 dependencies {
     minecraft 'com.mojang:minecraft:1.20.1'
@@ -15,8 +19,100 @@ dependencies {
     modImplementation 'net.fabricmc:fabric-loader:0.15.11'
     modImplementation 'net.fabricmc.fabric-api:fabric-api:0.92.2+1.20.1'
     modImplementation 'dev.emi:trinkets:3.7.2'
+    modCompileOnly 'dev.onyxstudios.cardinal-components-api:cardinal-components-base:5.2.2'
+    modCompileOnly 'dev.onyxstudios.cardinal-components-api:cardinal-components-entity:5.2.2'
+    // Traveler's Backpack 1.20.1-9.1.57 (Fabric)
+    modCompileOnly 'maven.modrinth:travelersbackpack:wqS6qgnV'
+}
+
+// Depoda eski surumlerden kalan dosyalar derlemeye girmesin
+sourceSets.main.java {
+    exclude 'com/yigit/canta/CantaBlock.java'
+    exclude 'com/yigit/canta/CantaBlockEntity.java'
+    exclude 'com/yigit/canta/CantaData.java'
+    exclude 'com/yigit/canta/CantaInventory.java'
+    exclude 'com/yigit/canta/CantaScreen.java'
+    exclude 'com/yigit/canta/CantaScreenHandler.java'
+    exclude 'com/yigit/canta/HoseItem.java'
+    exclude 'com/yigit/canta/TierRecipe.java'
+    exclude 'com/yigit/canta/mixin/ShapedRecipeMixin.java'
 }
 processResources {
+    exclude 'assets/sirtcantasi/blockstates/sirt_cantasi.json'
+    exclude 'assets/sirtcantasi/models/block/sirt_cantasi.json'
+    exclude 'assets/sirtcantasi/models/item/altin_yukseltme.json'
+    exclude 'assets/sirtcantasi/models/item/besleme_yukseltme.json'
+    exclude 'assets/sirtcantasi/models/item/bos_yukseltme.json'
+    exclude 'assets/sirtcantasi/models/item/demir_yukseltme.json'
+    exclude 'assets/sirtcantasi/models/item/elmas_yukseltme.json'
+    exclude 'assets/sirtcantasi/models/item/hortum.json'
+    exclude 'assets/sirtcantasi/models/item/hortum_agzi.json'
+    exclude 'assets/sirtcantasi/models/item/miknatis_yukseltme.json'
+    exclude 'assets/sirtcantasi/models/item/netherit_yukseltme.json'
+    exclude 'assets/sirtcantasi/models/item/tank.json'
+    exclude 'assets/sirtcantasi/models/item/uretim_yukseltme.json'
+    exclude 'assets/sirtcantasi/models/item/uyku_tulumu.json'
+    exclude 'assets/sirtcantasi/textures/block/ates_cantasi_cep.png'
+    exclude 'assets/sirtcantasi/textures/block/ates_cantasi_kapak.png'
+    exclude 'assets/sirtcantasi/textures/block/ates_cantasi_kumas.png'
+    exclude 'assets/sirtcantasi/textures/block/buckle.png'
+    exclude 'assets/sirtcantasi/textures/block/ciftci_cantasi_cep.png'
+    exclude 'assets/sirtcantasi/textures/block/ciftci_cantasi_kapak.png'
+    exclude 'assets/sirtcantasi/textures/block/ciftci_cantasi_kumas.png'
+    exclude 'assets/sirtcantasi/textures/block/kedi_cantasi_cep.png'
+    exclude 'assets/sirtcantasi/textures/block/kedi_cantasi_kapak.png'
+    exclude 'assets/sirtcantasi/textures/block/kedi_cantasi_kumas.png'
+    exclude 'assets/sirtcantasi/textures/block/madenci_cantasi_cep.png'
+    exclude 'assets/sirtcantasi/textures/block/madenci_cantasi_kapak.png'
+    exclude 'assets/sirtcantasi/textures/block/madenci_cantasi_kumas.png'
+    exclude 'assets/sirtcantasi/textures/block/roll.png'
+    exclude 'assets/sirtcantasi/textures/block/sirt_cantasi_cep.png'
+    exclude 'assets/sirtcantasi/textures/block/sirt_cantasi_kapak.png'
+    exclude 'assets/sirtcantasi/textures/block/sirt_cantasi_kumas.png'
+    exclude 'assets/sirtcantasi/textures/block/strap.png'
+    exclude 'assets/sirtcantasi/textures/block/tank.png'
+    exclude 'assets/sirtcantasi/textures/block/tuy_cantasi_cep.png'
+    exclude 'assets/sirtcantasi/textures/block/tuy_cantasi_kapak.png'
+    exclude 'assets/sirtcantasi/textures/block/tuy_cantasi_kumas.png'
+    exclude 'assets/sirtcantasi/textures/block/yunus_cantasi_cep.png'
+    exclude 'assets/sirtcantasi/textures/block/yunus_cantasi_kapak.png'
+    exclude 'assets/sirtcantasi/textures/block/yunus_cantasi_kumas.png'
+    exclude 'assets/sirtcantasi/textures/item/altin_yukseltme.png'
+    exclude 'assets/sirtcantasi/textures/item/ates_cantasi.png'
+    exclude 'assets/sirtcantasi/textures/item/besleme_yukseltme.png'
+    exclude 'assets/sirtcantasi/textures/item/bos_yukseltme.png'
+    exclude 'assets/sirtcantasi/textures/item/ciftci_cantasi.png'
+    exclude 'assets/sirtcantasi/textures/item/demir_yukseltme.png'
+    exclude 'assets/sirtcantasi/textures/item/elmas_yukseltme.png'
+    exclude 'assets/sirtcantasi/textures/item/hortum.png'
+    exclude 'assets/sirtcantasi/textures/item/hortum_agzi.png'
+    exclude 'assets/sirtcantasi/textures/item/kedi_cantasi.png'
+    exclude 'assets/sirtcantasi/textures/item/madenci_cantasi.png'
+    exclude 'assets/sirtcantasi/textures/item/miknatis_yukseltme.png'
+    exclude 'assets/sirtcantasi/textures/item/netherit_yukseltme.png'
+    exclude 'assets/sirtcantasi/textures/item/sirt_cantasi.png'
+    exclude 'assets/sirtcantasi/textures/item/tank.png'
+    exclude 'assets/sirtcantasi/textures/item/tuy_cantasi.png'
+    exclude 'assets/sirtcantasi/textures/item/uretim_yukseltme.png'
+    exclude 'assets/sirtcantasi/textures/item/uyku_tulumu.png'
+    exclude 'assets/sirtcantasi/textures/item/yunus_cantasi.png'
+    exclude 'data/sirtcantasi/recipes/altin_yukseltme.json'
+    exclude 'data/sirtcantasi/recipes/besleme_yukseltme.json'
+    exclude 'data/sirtcantasi/recipes/bos_yukseltme.json'
+    exclude 'data/sirtcantasi/recipes/demir_yukseltme.json'
+    exclude 'data/sirtcantasi/recipes/elmas_yukseltme.json'
+    exclude 'data/sirtcantasi/recipes/hortum.json'
+    exclude 'data/sirtcantasi/recipes/hortum_agzi.json'
+    exclude 'data/sirtcantasi/recipes/miknatis_yukseltme.json'
+    exclude 'data/sirtcantasi/recipes/netherit_yukseltme.json'
+    exclude 'data/sirtcantasi/recipes/seviye_1.json'
+    exclude 'data/sirtcantasi/recipes/seviye_2.json'
+    exclude 'data/sirtcantasi/recipes/seviye_3.json'
+    exclude 'data/sirtcantasi/recipes/seviye_4.json'
+    exclude 'data/sirtcantasi/recipes/sirt_cantasi.json'
+    exclude 'data/sirtcantasi/recipes/tank.json'
+    exclude 'data/sirtcantasi/recipes/uretim_yukseltme.json'
+    exclude 'data/sirtcantasi/recipes/uyku_tulumu.json'
     inputs.property 'version', project.version
     filesMatching('fabric.mod.json') { expand 'version': inputs.properties.version }
 }

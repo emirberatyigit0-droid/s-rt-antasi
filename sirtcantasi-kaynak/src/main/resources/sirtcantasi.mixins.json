@@ -1,12 +1,15 @@
 {
-  "required": true,
-  "package": "com.yigit.canta.mixin",
-  "compatibilityLevel": "JAVA_17",
-  "mixins": [
-    "CreeperMixin",
-    "ShapedRecipeMixin"
-  ],
-  "injectors": {
-    "defaultRequire": 1
-  }
+ "required": true,
+ "package": "com.yigit.canta.mixin",
+ "compatibilityLevel": "JAVA_17",
+ "mixins": [
+  "CreeperMixin",
+  "BlockEntityTypeMixin"
+ ],
+ "client": [
+  "BackpackLayerMixin"
+ ],
+ "injectors": {
+  "defaultRequire": 1
+ }
 }

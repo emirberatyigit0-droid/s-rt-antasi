@@ -1,12 +1,11 @@
 {
-  "replace": false,
-  "values": [
-    "sirtcantasi:sirt_cantasi",
-    "sirtcantasi:yunus_cantasi",
-    "sirtcantasi:kedi_cantasi",
-    "sirtcantasi:madenci_cantasi",
-    "sirtcantasi:ciftci_cantasi",
-    "sirtcantasi:ates_cantasi",
-    "sirtcantasi:tuy_cantasi"
-  ]
+ "replace": false,
+ "values": [
+  "sirtcantasi:yunus_cantasi",
+  "sirtcantasi:kedi_cantasi",
+  "sirtcantasi:madenci_cantasi",
+  "sirtcantasi:ciftci_cantasi",
+  "sirtcantasi:ates_cantasi",
+  "sirtcantasi:tuy_cantasi"
+ ]
 }

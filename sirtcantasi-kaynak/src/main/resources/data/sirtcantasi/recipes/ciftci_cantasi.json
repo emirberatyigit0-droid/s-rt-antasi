@@ -1,22 +1,23 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "ABA",
-    "BCB",
-    "ABA"
-  ],
-  "key": {
-    "A": {
-      "item": "minecraft:wheat"
-    },
-    "B": {
-      "item": "minecraft:carrot"
-    },
-    "C": {
-      "item": "sirtcantasi:sirt_cantasi"
-    }
+ "type": "travelersbackpack:backpack_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "BCB",
+  "ABA"
+ ],
+ "key": {
+  "A": {
+   "item": "minecraft:wheat"
   },
-  "result": {
-    "item": "sirtcantasi:ciftci_cantasi"
+  "B": {
+   "item": "minecraft:carrot"
+  },
+  "C": {
+   "item": "travelersbackpack:standard"
   }
+ },
+ "result": {
+  "item": "sirtcantasi:ciftci_cantasi"
+ }
 }

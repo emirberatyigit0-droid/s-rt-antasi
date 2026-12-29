@@ -1,22 +1,23 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "ABA",
-    "BCB",
-    "ABA"
-  ],
-  "key": {
-    "A": {
-      "item": "minecraft:feather"
-    },
-    "B": {
-      "item": "minecraft:phantom_membrane"
-    },
-    "C": {
-      "item": "sirtcantasi:sirt_cantasi"
-    }
+ "type": "travelersbackpack:backpack_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "BCB",
+  "ABA"
+ ],
+ "key": {
+  "A": {
+   "item": "minecraft:feather"
   },
-  "result": {
-    "item": "sirtcantasi:tuy_cantasi"
+  "B": {
+   "item": "minecraft:phantom_membrane"
+  },
+  "C": {
+   "item": "travelersbackpack:standard"
   }
+ },
+ "result": {
+  "item": "sirtcantasi:tuy_cantasi"
+ }
 }

@@ -1,22 +1,23 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "ABA",
-    "BCB",
-    "ABA"
-  ],
-  "key": {
-    "A": {
-      "item": "minecraft:iron_ingot"
-    },
-    "B": {
-      "item": "minecraft:coal"
-    },
-    "C": {
-      "item": "sirtcantasi:sirt_cantasi"
-    }
+ "type": "travelersbackpack:backpack_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "BCB",
+  "ABA"
+ ],
+ "key": {
+  "A": {
+   "item": "minecraft:iron_ingot"
   },
-  "result": {
-    "item": "sirtcantasi:madenci_cantasi"
+  "B": {
+   "item": "minecraft:coal"
+  },
+  "C": {
+   "item": "travelersbackpack:standard"
   }
+ },
+ "result": {
+  "item": "sirtcantasi:madenci_cantasi"
+ }
 }

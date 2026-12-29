@@ -1,0 +1,15 @@
+{
+ "type": "travelersbackpack:backpack_upgrade",
+ "template": {
+  "item": "minecraft:leather"
+ },
+ "base": {
+  "item": "sirtcantasi:ates_cantasi"
+ },
+ "addition": {
+  "tag": "travelersbackpack:backpack_upgrades"
+ },
+ "result": {
+  "item": "sirtcantasi:ates_cantasi"
+ }
+}

@@ -1,23 +1,18 @@
-SIRT CANTASI MODU 2.0 - Fabric 1.20.1 (Fabric API + Trinkets gerekir)
+SIRT CANTASI 3.0 - Traveler's Backpack eklentisi (Fabric 1.20.1)
+Gerekenler: Fabric API ve Traveler's Backpack 9.1.57 veya yenisi.
+
+GUNCELLEMEDEN ONCE
+  Eski cantalarini sirtindan cikar ve icini bosalt. Yere koyduklarini da bosaltip topla.
+  Eski hortum, tank ve yukseltme esyalarimiz kaldirildi; Traveler's'inkiler kullanilir.
+
+TARIFLER (ortada Traveler's'in normal cantasi, koselerde 4 A, kenarlarda 4 B)
+  Yunus   : A = morina (cod)    B = prizmarin parcasi
+  Kedi    : A = somon           B = ip
+  Madenci : A = demir kulcesi   B = komur
+  Ciftci  : A = bugday          B = havuc
+  Ates    : A = magma kremi     B = nether tuglasi (tek parca esya)
+  Tuy     : A = tuy             B = phantom zari
 
 KULLANIM
-  Sag tik: ac | Egil + havaya sag tik: sirta tak | Egil + bloga sag tik: yere koy
-  Yerdeki canta: sag tik ac, egil + bos el ile geri al, "Zz" ile uyu
-  N: sirttaki cantayi ac
-  Tank: envanterde kovayi tutup tanka tikla
-  Hortum: canta sirttayken; egil + sag tik mod degistirir (cek / dok / ic)
-  Seviye: demirci masasi = yukseltme + canta + deri (demir > altin > elmas > netherit)
-  Mod yukseltmeleri: cantanin sagindaki 3 slota koy
-
-TARIFLER
-  Sirt Cantasi : L G L / T C T / L S L  (L deri, G altin, T tank, C sandik, S uyku tulumu)
-  Tank         : cam, ust ve alt ortada demir
-  Hortum agzi  : ortada altin; alt sira demir, salter, demir
-  Hortum       : sol ustte agiz, ust ve sag kenarda 4 yesil boya
-  Uyku tulumu  : yan yana 2 yun + 1 beyaz yun
-  Bos yukseltme (4 adet): ust ve alt sira deri, orta sira tank-sandik-tank
-  Demir/Altin/Elmas yukseltme: bos yukseltme etrafina 8 adet
-  Netherit     : demirci masasi (netherit sablonu + bos yukseltme + netherit)
-  Hayvan cantalari: ortada Sirt Cantasi, koselerde 4 A, kenarlarda 4 B
-    Yunus morina+prizmarin parcasi, Kedi somon+ip, Madenci demir+komur,
-    Ciftci bugday+havuc, Ates magma kremi+nether tuglasi, Tuy tuy+phantom zari
+  Traveler's cantasiyla aynidir: acma, takma, yere koyma, hortum, tank, uyku tulumu, yukseltmeler.
+  Seviye: demirci masasi = deri + canta + Traveler's seviye yukseltmesi

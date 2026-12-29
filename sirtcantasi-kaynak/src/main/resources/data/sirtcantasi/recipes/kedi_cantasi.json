@@ -1,22 +1,23 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "ABA",
-    "BCB",
-    "ABA"
-  ],
-  "key": {
-    "A": {
-      "item": "minecraft:salmon"
-    },
-    "B": {
-      "item": "minecraft:string"
-    },
-    "C": {
-      "item": "sirtcantasi:sirt_cantasi"
-    }
+ "type": "travelersbackpack:backpack_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "BCB",
+  "ABA"
+ ],
+ "key": {
+  "A": {
+   "item": "minecraft:salmon"
   },
-  "result": {
-    "item": "sirtcantasi:kedi_cantasi"
+  "B": {
+   "item": "minecraft:string"
+  },
+  "C": {
+   "item": "travelersbackpack:standard"
   }
+ },
+ "result": {
+  "item": "sirtcantasi:kedi_cantasi"
+ }
 }

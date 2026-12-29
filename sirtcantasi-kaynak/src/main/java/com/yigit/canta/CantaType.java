@@ -1,7 +1,6 @@
 package com.yigit.canta;
 
 public enum CantaType {
-    NORMAL("sirt_cantasi"),
     YUNUS("yunus_cantasi"),
     KEDI("kedi_cantasi"),
     MADENCI("madenci_cantasi"),
