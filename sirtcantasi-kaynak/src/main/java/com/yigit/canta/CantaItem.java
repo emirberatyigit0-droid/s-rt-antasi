@@ -17,7 +17,7 @@ public class CantaItem extends TravelersBackpackItem {
     public final CantaType type;
 
     public CantaItem(Block block, CantaType type) {
-        super(block, new Identifier(CantaMod.ID, "textures/block/" + type.id + ".png"));
+     super(block);
         this.type = type;
     }
 
